@@ -1,24 +1,20 @@
 /**
- * Marca y posicionamiento del producto (FlowOps).
- * Centraliza textos públicos; el nombre comercial del tenant puede
- * ampliarse luego vía configuración multi-tenant.
+ * Marca FlowOps: locale por defecto y API estable para el resto del código.
+ * Bundles multi-idioma: `lib/i18n/`. En cliente: `useBranding()` desde `@/components/i18n/branding-provider`.
  */
-export const branding = {
-  productName: "FlowOps",
-  /** Tagline principal (inglés, alineado a stock → caja). */
-  tagline: "From stock to cash — one system.",
-  /** Elevator pitch corto. */
-  positioningShort:
-    "An all-in-one operations system for growing businesses.",
-  /** Elevator pitch largo. */
-  positioningLong:
-    "FlowOps is a modern ERP for small and medium businesses to manage operations, inventory, and finances in one place.",
-  /** Subtítulo en UI (español) para formularios y panel. */
-  appSubtitleEs: "Operaciones, inventario y finanzas en un solo lugar.",
-  /** Placeholder de email genérico en desarrollo / demos. */
-  emailPlaceholder: "usuario@tuempresa.com",
-  /** Email sugerido para primer setup local (sin imponer dominio). */
-  defaultAdminEmailPlaceholder: "admin@tuempresa.com",
-} as const;
+import { DEFAULT_APP_LOCALE } from "@/lib/i18n/config";
+import { getBranding } from "@/lib/i18n/get-branding";
+import type { BrandingCopy } from "@/lib/i18n/branding-messages";
 
-export type Branding = typeof branding;
+export const branding: BrandingCopy = getBranding(DEFAULT_APP_LOCALE);
+
+export type Branding = BrandingCopy;
+
+export { getBranding } from "@/lib/i18n/get-branding";
+export type { BrandingCopy, BrandingLocale } from "@/lib/i18n/branding-messages";
+export {
+  DEFAULT_APP_LOCALE,
+  SUPPORTED_APP_LOCALES,
+  isAppLocale,
+  type AppLocale,
+} from "@/lib/i18n/config";

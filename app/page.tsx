@@ -5,10 +5,11 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/components/auth-provider";
 import { Button } from "@/components/ui/button";
-import { branding } from "@/lib/branding";
+import { useBranding } from "@/components/i18n/branding-provider";
 import { ArrowRight, Loader2, Package } from "lucide-react";
 
 export default function HomePage() {
+  const { branding } = useBranding();
   const { user, loading } = useAuth();
   const router = useRouter();
 
@@ -52,9 +53,6 @@ export default function HomePage() {
               {branding.productName}
             </span>
           </div>
-          <Button asChild variant="default" size="sm">
-            <Link href="/login">Iniciar sesión</Link>
-          </Button>
         </div>
       </header>
 
@@ -72,15 +70,12 @@ export default function HomePage() {
           {branding.positioningLong}
         </p>
 
-        <div className="mt-10 flex flex-wrap gap-4">
+        <div className="mt-10">
           <Button asChild size="lg" className="gap-2">
             <Link href="/login">
-              Entrar al panel
+              Iniciar sesión
               <ArrowRight className="h-4 w-4" aria-hidden />
             </Link>
-          </Button>
-          <Button asChild variant="outline" size="lg">
-            <Link href="/login">Acceso usuarios</Link>
           </Button>
         </div>
 
@@ -102,7 +97,7 @@ export default function HomePage() {
       </main>
 
       <footer className="border-t border-border py-8 text-center text-sm text-muted-foreground">
-        {branding.productName} — {branding.appSubtitleEs}
+        {branding.productName} — {branding.appSubtitle}
       </footer>
     </div>
   );

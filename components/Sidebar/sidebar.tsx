@@ -8,7 +8,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useAuth } from "../auth-provider";
 import { useState, useEffect } from "react";
 import { cn } from "@/lib/utils";
-import { branding } from "@/lib/branding";
+import { useBranding } from "@/components/i18n/branding-provider";
 
 export function Sidebar({
   sidebarOpen,
@@ -17,6 +17,7 @@ export function Sidebar({
   sidebarOpen: boolean;
   setSidebarOpen: (open: boolean) => void;
 }) {
+  const { branding } = useBranding();
   const menuItems = useMenuItems();
   const pathname = usePathname();
   const { user } = useAuth();
@@ -80,7 +81,7 @@ export function Sidebar({
                 {branding.productName}
               </span>
               <p className="text-xs text-sidebar-foreground/70">
-                {branding.appSubtitleEs}
+                {branding.appSubtitle}
               </p>
             </div>
           </div>

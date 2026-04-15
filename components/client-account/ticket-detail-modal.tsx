@@ -38,7 +38,7 @@ import {
 } from "@/hooks/queries/use-tickets-query";
 import { useErrorHandler } from "@/hooks/use-error-handler";
 import { getClientDisplayName } from "@/lib/utils";
-import { branding } from "@/lib/branding";
+import { useBranding } from "@/components/i18n/branding-provider";
 
 interface TicketDetailModalProps {
   ticketId: string | null;
@@ -53,6 +53,7 @@ export function TicketDetailModal({
   onClose,
   canMarkAsPaid = false,
 }: TicketDetailModalProps) {
+  const { branding } = useBranding();
   const {
     data: ticket,
     isLoading,
@@ -313,7 +314,7 @@ export function TicketDetailModal({
         <div class="header">
           <div>
             <div class="company-name">${branding.productName}</div>
-            <div class="company-subtitle">${branding.appSubtitleEs}</div>
+            <div class="company-subtitle">${branding.appSubtitle}</div>
           </div>
           <div style="text-align:right;">
             <div class="ticket-number">${ticket.ticket_number}</div>

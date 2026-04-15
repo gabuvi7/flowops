@@ -29,7 +29,7 @@ import {
   type AuthErrorPresentation,
 } from "@/lib/auth-error-messages";
 import { EMAIL_FORMAT_MESSAGE, requiredEmailSchema } from "@/lib/validations/email";
-import { branding } from "@/lib/branding";
+import { useBranding } from "@/components/i18n/branding-provider";
 
 function AuthErrorBanner({ presentation }: { presentation: AuthErrorPresentation }) {
   return (
@@ -49,6 +49,7 @@ function AuthErrorBanner({ presentation }: { presentation: AuthErrorPresentation
 }
 
 export function LoginForm() {
+  const { branding } = useBranding();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -104,7 +105,7 @@ export function LoginForm() {
             </div>
           </div>
           <CardTitle className="text-2xl font-bold">{branding.productName}</CardTitle>
-          <CardDescription>{branding.appSubtitleEs}</CardDescription>
+          <CardDescription>{branding.appSubtitle}</CardDescription>
         </CardHeader>
         <CardContent>
           <form noValidate onSubmit={handleSubmit}>
@@ -194,6 +195,7 @@ interface ForgotPasswordFormProps {
 export function ForgotPasswordForm({
   onBackToLogin,
 }: ForgotPasswordFormProps = {}) {
+  const { branding } = useBranding();
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
   const [resetError, setResetError] = useState<unknown>(null);

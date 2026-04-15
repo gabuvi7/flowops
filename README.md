@@ -6,7 +6,7 @@
 ![Supabase](https://img.shields.io/badge/Supabase-Database-green?style=for-the-badge&logo=supabase)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-38B2AC?style=for-the-badge&logo=tailwind-css)
 
-**FlowOps** es un ERP moderno para pymes: operaciones, inventario y finanzas en un solo lugar. Tagline: *From stock to cash — one system.* Versión corta: *An all-in-one operations system for growing businesses.*
+**FlowOps** es un ERP moderno para pymes: operaciones, inventario y finanzas en un solo lugar. Lema: *Del stock a la caja, en un solo sistema.* Mensaje: *Operaciones, inventario y finanzas unificados para tu negocio.*
 
 ## 🎯 Características Principales
 

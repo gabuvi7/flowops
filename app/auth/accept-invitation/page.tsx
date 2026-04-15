@@ -15,9 +15,10 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Eye, EyeOff, Loader2, CheckCircle2 } from "lucide-react";
-import { branding } from "@/lib/branding";
+import { useBranding } from "@/components/i18n/branding-provider";
 
 export default function AcceptInvitationPage() {
+  const { branding } = useBranding();
   const router = useRouter();
   const searchParams = useSearchParams();
   const [password, setPassword] = useState("");

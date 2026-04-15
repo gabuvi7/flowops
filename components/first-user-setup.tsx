@@ -13,9 +13,10 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Package, Eye, EyeOff, Loader2, CheckCircle } from "lucide-react";
-import { branding } from "@/lib/branding";
+import { useBranding } from "@/components/i18n/branding-provider";
 
 export function FirstUserSetup() {
+  const { branding } = useBranding();
   const [email, setEmail] = useState(branding.defaultAdminEmailPlaceholder);
   const [password, setPassword] = useState("");
   const [fullName, setFullName] = useState("Administrador Principal");

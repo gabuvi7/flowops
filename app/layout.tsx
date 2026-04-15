@@ -10,11 +10,15 @@ import { QueryProvider } from "@/components/query-provider";
 import { AuthProvider } from "@/components/auth-provider";
 import { Toaster } from "sonner";
 import "./globals.css";
-import { branding } from "@/lib/branding";
+import { BrandingProvider } from "@/components/i18n/branding-provider";
+import { DEFAULT_APP_LOCALE } from "@/lib/i18n/config";
+import { getBranding } from "@/lib/i18n/get-branding";
+
+const defaultBranding = getBranding(DEFAULT_APP_LOCALE);
 
 export const metadata: Metadata = {
-  title: `${branding.productName} — ${branding.tagline}`,
-  description: `${branding.positioningLong} ${branding.positioningShort}`,
+  title: `${defaultBranding.productName} — ${defaultBranding.tagline}`,
+  description: defaultBranding.positioningLong,
 };
 
 export default function RootLayout({
@@ -27,23 +31,25 @@ export default function RootLayout({
       <body
         className={`font-sans ${GeistSans.variable} ${GeistMono.variable} antialiased`}
       >
-        <QueryProvider>
-          <AuthProvider>
-            <ThemeProvider>
-              <Suspense fallback={null}>
-                {children}
-                <Analytics />
-                <SpeedInsights />
-              </Suspense>
-              <Toaster
-                position="top-right"
-                expand={false}
-                richColors
-                closeButton
-              />
-            </ThemeProvider>
-          </AuthProvider>
-        </QueryProvider>
+        <BrandingProvider>
+          <QueryProvider>
+            <AuthProvider>
+              <ThemeProvider>
+                <Suspense fallback={null}>
+                  {children}
+                  <Analytics />
+                  <SpeedInsights />
+                </Suspense>
+                <Toaster
+                  position="top-right"
+                  expand={false}
+                  richColors
+                  closeButton
+                />
+              </ThemeProvider>
+            </AuthProvider>
+          </QueryProvider>
+        </BrandingProvider>
       </body>
     </html>
   );
